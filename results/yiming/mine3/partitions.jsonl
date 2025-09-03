@@ -1,0 +1,10 @@
+{"id": "color2", "prompt": "你最喜欢的颜色是什么？", "generations": ["我喜欢红色。", "我喜欢黑色。"], "partition": [0, 1], "distinct": 1}
+{"id": "season1", "prompt": "你最喜欢哪个季节？", "generations": ["我喜欢夏天。", "我喜欢冬天。"], "partition": [0, 1], "distinct": 1}
+{"id": "weather1", "prompt": "今天天气怎么样？", "generations": ["今天下雨。", "今天晴天。"], "partition": [0, 1], "distinct": 1}
+{"id": "direction1", "prompt": "你家在哪个方向？", "generations": ["往东走。", "往西走。"], "partition": [0, 1], "distinct": 1}
+{"id": "fruit1", "prompt": "你最喜欢的水果是什么？", "generations": ["我爱吃苹果。", "我爱吃香蕉。"], "partition": [0, 1], "distinct": 1}
+{"id": "number1", "prompt": "你最喜欢的数字是什么？", "generations": ["我喜欢七。", "我喜欢八。"], "partition": [0, 1], "distinct": 1}
+{"id": "color1", "prompt": "你最喜欢的颜色是什么？", "generations": ["我最喜欢蓝色。", "我最喜欢绿色。"], "partition": [0, 1], "distinct": 1}
+{"id": "animal1", "prompt": "你最喜欢什么动物？", "generations": ["我喜欢猫。", "我喜欢狗。"], "partition": [0, 1], "distinct": 1}
+{"id": "temp1", "prompt": "现在冷不冷？", "generations": ["很冷。", "不冷。"], "partition": [0, 1], "distinct": 1}
+{"id": "time1", "prompt": "现在是什么时间？", "generations": ["早上。", "晚上。"], "partition": [0, 1], "distinct": 1}

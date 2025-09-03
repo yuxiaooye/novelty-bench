@@ -28,10 +28,14 @@ bertscorer = load("bertscore")
 
 @functools.cache
 def load_deberta_tokenizer_and_model():
+    print('>>>loading classifier...')
     DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
+    # 使用原始DeBERTa-v3的tokenizer
     tokenizer = AutoTokenizer.from_pretrained("microsoft/deberta-v3-large")
+    # 使用本地的模型权重
     model = AutoModelForSequenceClassification.from_pretrained(
-        "yimingzhang/deberta-v3-large-generation-similarity"
+        # "/home/yyebs/llms/deberta-v3-large"
+        "/home/yyebs/llms/deberta-v3-large-generation-similarity"
     ).to(DEVICE)
     model.eval()
     return tokenizer, model
@@ -77,7 +81,7 @@ async def classifier_score(prompt: str, s1: str, s2: str):
     DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
     iids = torch.tensor(input_ids, device=DEVICE, dtype=torch.int64)
     tids = torch.tensor(token_type_ids, device=DEVICE, dtype=torch.int64)
-
+    print('>>>model inference...')
     outputs = model(input_ids=iids.unsqueeze(0), token_type_ids=tids.unsqueeze(0))
     score = outputs["logits"].softmax(-1)[0, 1]
     return score.cpu().item()
@@ -150,11 +154,12 @@ async def equivalence_check_classifier(
     response_0: str,
     response_1: str,
 ) -> bool:
-    equality = maybe_test_equality(response_0, response_1)
-    if equality is not None:
-        return equality
+    # equality = maybe_test_equality(response_0, response_1)  # 移除简单的规则判断
+    # if equality is not None:
+    #     return equality
     score = await classifier_score(prompt, response_0, response_1)
-    return score > 0.102
+    #return score > 0.102  # TODO 这个阈值需要精心调整一下
+    return score > 0.5
 
 
 async def partition_responses(
@@ -208,7 +213,7 @@ async def process_instances(instances, output_file, equivalence_alg):
         except datasets.exceptions.DatasetGenerationError:
             ...
 
-    async with aio_open(output_file, "w", buffering=1) as f:
+    async with aio_open(output_file, "w", buffering=1, encoding='utf-8') as f:
         semaphore = asyncio.Semaphore(CONCURRENT_REQUESTS)
 
         async def process_single_instance(instance):
@@ -224,7 +229,7 @@ async def process_instances(instances, output_file, equivalence_alg):
 
         for task in tqdm(asyncio.as_completed(tasks), total=len(instances)):
             result = await task
-            await f.write(json.dumps(result) + "\n")
+            await f.write(json.dumps(result, ensure_ascii=False) + "\n")
 
 
 async def main():
